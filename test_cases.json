@@ -1,0 +1,62 @@
+[
+  {
+    "id": "T01",
+    "description": "Gejala khas PSU: mati total, restart sendiri, mati saat beban berat",
+    "input": { "G01": 1.0, "G04": 0.8, "G06": 0.6 },
+    "expect": { "topDamage": "K01", "topCf": 0.9622, "firedCount": 6 }
+  },
+  {
+    "id": "T02",
+    "description": "Gejala khas RAM: layar blank, beep, BSOD memori",
+    "input": { "G02": 0.8, "G03": 1.0, "G07": 0.8 },
+    "expect": { "topDamage": "K02", "topCf": 0.996, "firedCount": 5 }
+  },
+  {
+    "id": "T03",
+    "description": "Gejala khas overheating: CPU panas, mati saat beban berat, restart",
+    "input": { "G05": 1.0, "G06": 0.8, "G04": 0.6 },
+    "expect": { "topDamage": "K03", "topCf": 0.9866, "firedCount": 8 }
+  },
+  {
+    "id": "T04",
+    "description": "Gejala khas storage: Boot Device Not Found dan bunyi klik",
+    "input": { "G10": 1.0, "G12": 0.8 },
+    "expect": { "topDamage": "K04", "topCf": 0.976, "firedCount": 2 }
+  },
+  {
+    "id": "T05",
+    "description": "Gejala khas GPU: artefak grafis dan driver crash",
+    "input": { "G08": 1.0, "G09": 0.8 },
+    "expect": { "topDamage": "K05", "topCf": 0.9916, "firedCount": 3 }
+  },
+  {
+    "id": "T06",
+    "description": "Gejala ambigu: hanya mati mendadak saat beban berat (mengarah ke K03, K01 kedua)",
+    "input": { "G06": 1.0 },
+    "expect": { "topDamage": "K03", "topCf": 0.8, "secondDamage": "K01" }
+  },
+  {
+    "id": "T07",
+    "description": "Tanpa gejala sama sekali (masukan kosong)",
+    "input": {},
+    "expect": { "topDamage": null, "firedCount": 0 }
+  },
+  {
+    "id": "T08",
+    "description": "Gejala dipilih dengan keyakinan 0.0 (Tidak tahu)",
+    "input": { "G01": 0, "G10": 0 },
+    "expect": { "topDamage": null, "firedCount": 0 }
+  },
+  {
+    "id": "T09",
+    "description": "Masukan tidak valid (gejala tidak dikenal, CF di luar rentang) bersama satu gejala valid",
+    "input": { "G99": 1.0, "G05": 5, "G10": 1.0 },
+    "expect": { "topDamage": "K04", "topCf": 0.9, "warnings": 2 }
+  },
+  {
+    "id": "T10",
+    "description": "Gejala bertentangan: mati total (G01) bersama layar blank, kipas menyala (G02)",
+    "input": { "G01": 1.0, "G02": 1.0 },
+    "expect": { "conflicts": 1 }
+  }
+]
